@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Turn text into stunning ASCII art with Goartify. Simple, fast, and beautifully crafted for creators and developers alike."
+    />
+    <title>Goartify</title>
+    <!-- Favicon -->
+    <link rel="icon" href="frontend/favicon.png" type="image/png" />
+    <!-- custom font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"
+      rel="stylesheet"
+    />
+    <!-- stylesheets -->
+    <!-- NOTYF STYLESHEET CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css"
+    />
+
+    <!-- CUSTOM STYLESHEET -->
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+
+    <!-- Font awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- HTMX cdn -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
+      integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="dialog-wrap">
+      <dialog id="myModal">
+        <div>
+          <p>Delete Output</p>
+          <span>this action cannot be undone</span>
+        </div>
+        <div>
+          <button id="closeBtn">Close</button>
+          <button id="deleteBtn">Delete</button>
+        </div>
+      </dialog>
+    </div>
+    <main>
+      <aside>
+        <div id="top">
+          <pre id="banner">
+  ____   ___    _    ____ _____ ___ _____ __   __
+ / ___| / _ \  / \  |  _ \_   _|_ _|  ___|\ \ / /
+| |  _ | | | |/ _ \ | |_) || |  | || |_    \ V / 
+| |_| || |_| / ___ \|  _ < | |  | ||  _|    | |  
+ \____(_)___/_/   \_\_| \_\|_| |___|_|      |_|  
+          </pre>
+          <sub>Ascii art web</sub>
+        </div>
+        <section id="mobile">
+          <p>
+            <span>l2e-sasadu:~$</span
+            ><span id="text-content"><span class="cursor">|</span></span>
+          </p>
+          <div id="res-mobile"></div>
+        </section>
+        <div id="form-sect">
+          <form
+            hx-post="/ascii-art"
+            hx-swap="beforeend"
+            hx-target="#res-desktop"
+            autocomplete="off"
+          >
+            <div>
+              <label for="text">ENTER Command</label>
+              <textarea
+                id="text"
+                name="text"
+                placeholder="type here"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="banner">SELECT BANNER FILE</label>
+              <select name="banner" id="banner">
+                <option value="graffiti" selected>graffiti</option>
+                <option value="banner3-D">banner3-D</option>
+                <option value="bubble">bubble</option>
+                <option value="cosmic">cosmic</option>
+                <option value="digital">digital</option>
+                <option value="slant">slant</option>
+                <option value="small">small</option>
+                <option value="starwars">starwars</option>
+                <option value="shadow">shadow</option>
+                <option value="standard">standard</option>
+                <option value="thinkertoy">thinkertoy</option>
+              </select>
+            </div>
+
+            <div id="btn">
+              <button type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+
+      <section id="desktop">
+        <p>
+          <span>l2e-sasadu:~$</span
+          ><span id="text-content"><span class="cursor">|</span></span>
+        </p>
+        <div id="res-desktop"></div>
+      </section>
+    </main>
+    <!-- NOTYF LIBRARY CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="/frontend/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,476 @@
+/* ANIMATIONS */
+@keyframes glowPulse {
+    from {
+        text-shadow:
+            0 0 5px #14f1d9,
+            0 0 10px #14f1d9,
+            0 0 20px #0ea5a3;
+    }
+
+    to {
+        text-shadow:
+            0 0 10px #5eead4,
+            0 0 20px #2dd4bf,
+            0 0 40px #14f1d9;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* END OF ANIMATIONS */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Hide scrollbars for overflow elements but keep functionality */
+textarea::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+section::-webkit-scrollbar,
+p::-webkit-scrollbar,
+.res::-webkit-scrollbar {
+    display: none;
+}
+
+textarea,
+pre,
+section,
+p,
+.res {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 2000px;
+    display: flex;
+    background-color: #020617;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    padding: 2rem 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+h1 {
+    color: teal;
+    font-size: 4rem;
+}
+
+
+/* helpers */
+.show-flex {
+    display: flex !important;
+}
+
+section#mobile {
+    display: none;
+}
+
+/* end of helpers */
+/* ASIDE STYLEs */
+aside {
+    border: 1px solid rgba(128, 128, 128, 0.231);
+    border-radius: 10px;
+    flex: 0 0 320px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: #020617;
+    color: white;
+}
+
+#top {
+    border: 1px solid rgba(128, 128, 128, 0.293);
+    height: 300px;
+    border-radius: 8px;
+    /* background-color: white; */
+}
+
+#top {
+    font-family: monospace;
+    white-space: pre;
+    overflow-x: auto;
+    /* prevents breaking */
+}
+
+#top {
+    background: #020617;
+    color: #2dd4bf;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid #2dd4bea3;
+
+    text-shadow:
+        0 0 5px #2dd4bf,
+        0 0 10px #2dd4bf,
+        0 0 20px #14b8a6;
+}
+
+#top #banner {
+    animation: glowPulse 2s infinite alternate;
+}
+
+#top sub {
+    font-variant: small-caps;
+    display: inline-block;
+    font-weight: bold;
+    position: absolute;
+    bottom: 20%;
+    left: 8%;
+    animation: glowPulse 2s infinite alternate;
+}
+
+
+#form-sect {
+    flex: 1;
+}
+
+#form-sect div {
+    min-height: 30px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .2rem;
+    font-family: 'Bangers', cursive;
+
+    letter-spacing: 1.2px;
+}
+
+#form-sect div label {
+    width: 100%;
+    font-weight: 100;
+}
+
+#form-sect div textarea,
+#form-sect div select {
+    outline: none;
+    display: inline-block;
+    width: 100%;
+    font-size: 1rem;
+    padding: .5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(186, 185, 185, 0.372);
+    letter-spacing: 2px;
+}
+
+#form-sect div textarea {
+    min-height: 100px;
+    resize: vertical;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    resize: none;
+}
+
+#form-sect div select {
+    height: 45px;
+    padding-left: .5rem;
+    background-color: white;
+    color: grey;
+}
+
+#form-sect div select:hover {
+    cursor: pointer;
+}
+
+#form-sect div select,
+#form-sect div textarea {
+    font-family: 'Bangers', cursive !important;
+}
+
+#btn {
+    border: 1px solid rgba(255, 255, 255, 0.405);
+    margin-top: auto;
+    width: 95%;
+    height: 50px;
+    margin-bottom: .5rem;
+    margin-inline: auto;
+    border-radius: 10px;
+}
+
+#btn button {
+    background-color: teal;
+    color: whitesmoke;
+    width: 100%;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+#btn button:hover {
+    background-color: white;
+    color: teal;
+    transition: all .3s ease;
+    cursor: pointer;
+}
+
+/* END OF ASIDE STYLES */
+
+/* MAIN SECTION STYLES */
+section {
+    border: 3px solid rgba(128, 128, 128, 0.231);
+    border-radius: 8px;
+    background-color: #020617;
+    color: #f0fff8;
+    flex: 1;
+    min-width: 0;
+    /*new changes for the overflow fix*/
+    /* Almost white-green */
+    text-shadow: 0 0 5px #00ff66;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 2rem;
+}
+
+section p {
+    font-size: 2rem;
+    padding-inline: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+section#desktop #res-desktop {
+    max-height: 70vh;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+section .term-disp {
+    position: relative;
+    margin-top: .5rem;
+}
+
+section .term-disp i {
+    border: 1px solid rgba(122, 122, 122, 0.611);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 0;
+    right: 4rem;
+    display: flex;
+    place-content: center;
+    place-items: center;
+    cursor: pointer;
+    text-shadow: none;
+    transition: all .3s ease-in-out;
+}
+
+section .term-disp i:hover {
+    background-color: #0ea5a3;
+}
+
+section .term-disp i:nth-of-type(2) {
+    right: 0;
+}
+
+section .term-disp i:nth-of-type(3) {
+    right: 2rem;
+}
+
+section pre {
+    padding-inline: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+section p span {
+    font-size: 1rem;
+}
+
+section p span#text-content {
+    padding-left: .5rem;
+}
+
+section p span.cursor {
+    animation: blink 1s step-start infinite;
+}
+
+/* END OF MAIN SECTION STYLES */
+
+/* DIALOGUE STYLES */
+#dialog-wrap {
+    position: absolute;
+    background-color: rgba(16, 16, 16, 0.682);
+    backdrop-filter: blur(10px);
+    inset: 0;
+    z-index: 1000;
+    display: none;
+}
+
+#dialog-wrap dialog {
+    position: absolute;
+    left: 30%;
+    top: 30%;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 300px;
+    width: 600px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0px 0px 8px rgb(96, 96, 96);
+}
+
+#dialog-wrap dialog div {
+    color: #020617;
+    text-shadow: none;
+    text-align: center;
+}
+
+#dialog-wrap dialog div:nth-of-type(2) {
+    display: flex;
+    gap: 3rem;
+}
+
+#dialog-wrap dialog div p {
+    font-size: 2.4rem;
+}
+
+#dialog-wrap dialog div span {
+    font-style: italic;
+    color: grey;
+    font-size: .8rem;
+}
+
+#dialog-wrap dialog button {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    width: 200px;
+    height: 40px;
+    color: #f0fff8;
+    cursor: pointer;
+    background-color: teal;
+    transition: all .1s ease-in-out;
+}
+
+#dialog-wrap dialog button:nth-of-type(1):hover {
+    border-color: #02061795;
+    color: #020617;
+}
+
+#dialog-wrap dialog button:nth-of-type(2) {
+    background-color: indianred;
+}
+
+#dialog-wrap dialog button:nth-of-type(2):hover {
+    background-color: rgba(205, 92, 92, 0.74);
+}
+
+/* RESPONSIVE STYLES */
+@media (max-width: 1024px) {
+    aside {
+        flex: 0 0 280px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column !important;
+        overflow-x: hidden;
+        width: 100vw !important;
+    }
+
+    main {
+        flex-direction: column !important;
+        height: auto !important;
+        padding: 1rem !important;
+        overflow-x: hidden;
+        width: 100vw !important;
+    }
+
+    aside {
+        flex: none !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden;
+        padding: 1rem 0.5rem !important;
+        gap: 1rem !important;
+    }
+
+    #top pre#banner {
+        font-size: .6rem !important;
+    }
+
+    section#desktop {
+        display: none;
+    }
+
+    section#mobile {
+        display: block;
+    }
+
+    section#mobile #res-mobile {
+        max-height: 200px;
+        overflow-y: scroll;
+    }
+
+    section#mobile #res-mobile .term-disp i {
+        top: -.5rem;
+    }
+
+    section {
+        flex: none !important;
+        width: 100% !important;
+        padding: 1rem !important;
+        overflow-x: auto !important;
+    }
+
+    #top {
+        height: auto !important;
+        min-height: 150px !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    #form-sect div {
+        margin-bottom: 1rem !important;
+    }
+
+    #dialog-wrap dialog {
+        width: 90% !important;
+        height: auto !important;
+        min-height: 250px !important;
+        left: 5% !important;
+        top: 35% !important;
+        padding: 2rem 1rem !important;
+        gap: 1.5rem !important;
+    }
+
+    #dialog-wrap dialog div:nth-of-type(2) {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100% !important;
+        align-items: center !important;
+    }
+
+    #dialog-wrap dialog button {
+        width: 100% !important;
+        max-width: 250px !important;
+    }
+
+    pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
